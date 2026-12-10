@@ -34,6 +34,13 @@ def afficher_grille():
     print("--+---+--")
     print(grille[6], "|", grille[7], "|", grille[8])
     print()
+    
+def grille_pleine():
+    for case in grille:
+        if case == " ":
+            return False
+    return True
+    
 
 # Fonction pour demander une position
 def demande_position(joueur):
