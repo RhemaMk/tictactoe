@@ -12,21 +12,21 @@ if __name__ == "__main__":
     main()
 
 
-print("Bienvenue dans le jeu du morpion !")
-print("Le joueur 1 joue avec X")
-print("Le joueur 2 joue avec O")
-print("Le but est d'aligner 3 symboles.")
-print("Choisissez une case entre 1 et 9.")
 
-# Création de la grille
+# Jeu du Tic Tac Toe à 2 joueurs
+
+# Explication du jeu
+print("Bienvenue dans le jeu du Tic Tac Toe !")
+print("Le joueur 1 joue avec X.")
+print("Le joueur 2 joue avec O.")
+print("Le but est d'aligner 3 symboles.")
+print("Pour jouer, choisissez un numero de case entre 1 et 9.")
+
+# Creation de la grille
 grille = [" ", " ", " ", " ", " ", " ", " ", " ", " "]
 
-joueur = 1
-gagne = False
-
-while gagne == False:
-
-    # Afficher la grille
+# Fonction pour afficher la grille
+def afficher_grille():
     print()
     print(grille[0], "|", grille[1], "|", grille[2])
     print("--+---+--")
@@ -35,68 +35,78 @@ while gagne == False:
     print(grille[6], "|", grille[7], "|", grille[8])
     print()
 
-    # Choisir le symbole
-    if joueur == 1:
-        symbole = "X"
-    else:
-        symbole = "O"
+# Fonction pour demander une position
+def demande_position(joueur):
+    while True:
+        position = input("Joueur " + str(joueur) + " entrez un numero de case de 1 a 9 : ")
 
-    print("Joueur", joueur)
+        # Enlever les espaces avant et apres
+        position = position.lstrip()
+        position = position.rstrip()
+
+        # Verifier si l'entree est un chiffre
+        if position.isdigit():
+            position = int(position)
+
+            if position >= 1 and position <= 9:
+                return position
+
+        print("Erreur ! Entrez un chiffre entre 1 et 9.")
+
+# Variable pour choisir le joueur
+joueur = 1
+
+# Debut du jeu
+while True:
+
+    # Afficher la grille
+    afficher_grille()
 
     # Demander une position
-    position = input("Choisissez une position de 1 à 9 : ")
+    selection = demande_position(joueur)
 
-    # Vérifier si c'est un chiffre
-    if position.isdigit() == False:
-        print("Erreur, entrez un chiffre !")
+    # Verifier si la case est vide
+    if grille[selection - 1] == " ":
+
+        # Choisir le symbole du joueur
+        if joueur == 1:
+            symbole = "X"
+        else:
+            symbole = "O"
+
+        # Placer le symbole
+        grille[selection - 1] = symbole
+
+        print("Vous avez selectionne", selection)
+
+    else:
+        print("Erreur ! Cette case est deja occupee.")
         continue
 
-    position = int(position)
+    # Verifier si un joueur a gagne
+    if (grille[0] == grille[1] == grille[2] != " " or
+        grille[3] == grille[4] == grille[5] != " " or
+        grille[6] == grille[7] == grille[8] != " " or
+        grille[0] == grille[3] == grille[6] != " " or
+        grille[1] == grille[4] == grille[7] != " " or
+        grille[2] == grille[5] == grille[8] != " " or
+        grille[0] == grille[4] == grille[8] != " " or
+        grille[2] == grille[4] == grille[6] != " "):
 
-    # Vérifier si le chiffre est entre 1 et 9
-    if position < 1 or position > 9:
-        print("Erreur, choisissez entre 1 et 9 !")
-        continue
+        afficher_grille()
+        print("Bravo ! Le joueur", joueur, "a gagne !")
+        break
 
-    # Vérifier si la case est vide
-    if grille[position - 1] != " ":
-        print("Cette case est déjà prise !")
-        continue
-
-    # Placer le symbole
-    grille[position - 1] = symbole
-
-    # Vérifier les possibilités de victoire
-    if (grille[0] == grille[1] == grille[2] == symbole or
-        grille[3] == grille[4] == grille[5] == symbole or
-        grille[6] == grille[7] == grille[8] == symbole or
-        grille[0] == grille[3] == grille[6] == symbole or
-        grille[1] == grille[4] == grille[7] == symbole or
-        grille[2] == grille[5] == grille[8] == symbole or
-        grille[0] == grille[4] == grille[8] == symbole or
-        grille[2] == grille[4] == grille[6] == symbole):
-
-        gagne = True
-
-        print()
-        print(grille[0], "|", grille[1], "|", grille[2])
-        print("--+---+--")
-        print(grille[3], "|", grille[4], "|", grille[5])
-        print("--+---+--")
-        print(grille[6], "|", grille[7], "|", grille[8])
-
-        print("Bravo ! Le joueur", joueur, "a gagné !")
-
-    # Vérifier si la grille est pleine
+    # Verifier si toutes les cases sont remplies
     elif " " not in grille:
+        afficher_grille()
         print("Match nul !")
-        gagne = True
+        break
 
     # Changer de joueur
+    if joueur == 1:
+        joueur = 2
     else:
-        if joueur == 1:
-            joueur = 2
-        else:
-            joueur = 1
+        joueur = 1
 
-print("Fin de la partie !")
+print("Fin du jeu !")
