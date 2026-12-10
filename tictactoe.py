@@ -1,5 +1,5 @@
 """"
-Description   : 
+Description   : jeux tictactoe
 Auteurs       : Rhema Makuala 
 David Lafont
 Date          : 2026.12.10
