@@ -1,16 +1,19 @@
-""""
+
+"""
 Description   : jeux tictactoe
-Auteurs       : Rhema Makuala 
-David Lafont
+Auteurs       : Rhema Makuala
+                David Lafont
 Date          : 2026.12.10
 
 Version       : 0.1.0
 """
+
 def main():
     pass
+
+
 if __name__ == "__main__":
     main()
-
 
 
 # Jeu du Tic Tac Toe à 2 joueurs
@@ -25,6 +28,7 @@ print("Pour jouer, choisissez un numero de case entre 1 et 9.")
 # Creation de la grille
 grille = [" ", " ", " ", " ", " ", " ", " ", " ", " "]
 
+
 # Fonction pour afficher la grille
 def afficher_grille():
     print()
@@ -34,6 +38,7 @@ def afficher_grille():
     print("--+---+--")
     print(grille[6], "|", grille[7], "|", grille[8])
     print()
+
 
 # Fonction pour demander une position
 def demande_position(joueur):
@@ -52,6 +57,12 @@ def demande_position(joueur):
                 return position
 
         print("Erreur ! Entrez un chiffre entre 1 et 9.")
+
+
+# Fonction pour verifier si la grille est pleine
+def grille_pleine():
+    return " " not in grille
+
 
 # Variable pour choisir le joueur
 joueur = 1
@@ -97,8 +108,8 @@ while True:
         print("Bravo ! Le joueur", joueur, "a gagne !")
         break
 
-    # Verifier si toutes les cases sont remplies
-    elif " " not in grille:
+    # Verifier si la grille est pleine
+    elif grille_pleine():
         afficher_grille()
         print("Match nul !")
         break
@@ -110,5 +121,3 @@ while True:
         joueur = 1
 
 print("Fin du jeu !")
-
-
