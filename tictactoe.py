@@ -63,6 +63,21 @@ def demande_position(joueur):
 def grille_pleine():
     return " " not in grille
 
+def verifie_victoire():
+    if (grille[0] == grille[1] == grille[2] != " " or
+            grille[3] == grille[4] == grille[5] != " " or
+            grille[6] == grille[7] == grille[8] != " " or
+            grille[0] == grille[3] == grille[6] != " " or
+            grille[1] == grille[4] == grille[7] != " " or
+            grille[2] == grille[5] == grille[8] != " " or
+            grille[0] == grille[4] == grille[8] != " " or
+            grille[2] == grille[4] == grille[6] != " "):
+            return True
+    else:
+        return False 
+            
+
+
 
 # Variable pour choisir le joueur
 joueur = 1
@@ -95,18 +110,10 @@ while True:
         continue
 
     # Verifier si un joueur a gagne
-    if (grille[0] == grille[1] == grille[2] != " " or
-        grille[3] == grille[4] == grille[5] != " " or
-        grille[6] == grille[7] == grille[8] != " " or
-        grille[0] == grille[3] == grille[6] != " " or
-        grille[1] == grille[4] == grille[7] != " " or
-        grille[2] == grille[5] == grille[8] != " " or
-        grille[0] == grille[4] == grille[8] != " " or
-        grille[2] == grille[4] == grille[6] != " "):
-
+    if verifie_victoire():
         afficher_grille()
         print("Bravo ! Le joueur", joueur, "a gagne !")
-        break
+        break;
 
     # Verifier si la grille est pleine
     elif grille_pleine():
